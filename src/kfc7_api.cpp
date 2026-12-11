@@ -944,8 +944,7 @@ void SetOptionValue(int optId, int value) {
         break;
     case 15: { // premium_challenge
         if (sb1 && value >= 0 && value < 4) {
-            int mapped = kPremChallengeFwd[value];
-            if (mapped - 1 > 2) *reinterpret_cast<int32_t*>(sb1 + 0xe4) = mapped;
+            *reinterpret_cast<int32_t*>(sb1 + 0xe4) = kPremChallengeFwd[value];
         }
         break;
     }
